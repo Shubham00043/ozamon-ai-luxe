@@ -14,7 +14,381 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      cart_items: {
+        Row: {
+          created_at: string
+          id: string
+          product_id: string
+          quantity: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          product_id: string
+          quantity?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          product_id?: string
+          quantity?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cart_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      categories: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          name: string
+          slug: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          name: string
+          slug: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          name?: string
+          slug?: string
+        }
+        Relationships: []
+      }
+      loan_applications: {
+        Row: {
+          annual_income: number | null
+          applicant_email: string
+          applicant_name: string
+          applicant_phone: string
+          approved_at: string | null
+          created_at: string
+          employment_type: string | null
+          id: string
+          interest_rate: number
+          loan_amount: number
+          monthly_emi: number
+          order_id: string | null
+          pan_number: string
+          product_id: string | null
+          rejected_at: string | null
+          rejection_reason: string | null
+          status: string
+          tenure_months: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          annual_income?: number | null
+          applicant_email: string
+          applicant_name: string
+          applicant_phone: string
+          approved_at?: string | null
+          created_at?: string
+          employment_type?: string | null
+          id?: string
+          interest_rate: number
+          loan_amount: number
+          monthly_emi: number
+          order_id?: string | null
+          pan_number: string
+          product_id?: string | null
+          rejected_at?: string | null
+          rejection_reason?: string | null
+          status?: string
+          tenure_months: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          annual_income?: number | null
+          applicant_email?: string
+          applicant_name?: string
+          applicant_phone?: string
+          approved_at?: string | null
+          created_at?: string
+          employment_type?: string | null
+          id?: string
+          interest_rate?: number
+          loan_amount?: number
+          monthly_emi?: number
+          order_id?: string | null
+          pan_number?: string
+          product_id?: string | null
+          rejected_at?: string | null
+          rejection_reason?: string | null
+          status?: string
+          tenure_months?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "loan_applications_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "loan_applications_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      order_items: {
+        Row: {
+          created_at: string
+          id: string
+          order_id: string
+          price: number
+          product_id: string
+          quantity: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          order_id: string
+          price: number
+          product_id: string
+          quantity?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          order_id?: string
+          price?: number
+          product_id?: string
+          quantity?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          billing_address: string | null
+          created_at: string
+          id: string
+          order_number: string
+          payment_method: string | null
+          payment_status: string
+          shipping_address: string
+          status: string
+          total_amount: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          billing_address?: string | null
+          created_at?: string
+          id?: string
+          order_number: string
+          payment_method?: string | null
+          payment_status?: string
+          shipping_address: string
+          status?: string
+          total_amount: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          billing_address?: string | null
+          created_at?: string
+          id?: string
+          order_number?: string
+          payment_method?: string | null
+          payment_status?: string
+          shipping_address?: string
+          status?: string
+          total_amount?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      products: {
+        Row: {
+          brand: string | null
+          category_id: string | null
+          color: string | null
+          created_at: string
+          description: string | null
+          frame_material: string | null
+          id: string
+          image_url: string | null
+          images: string[] | null
+          is_featured: boolean | null
+          is_new: boolean | null
+          lens_type: string | null
+          loan_eligible: boolean | null
+          name: string
+          original_price: number | null
+          price: number
+          shape: string | null
+          size: string | null
+          stock_quantity: number | null
+          updated_at: string
+        }
+        Insert: {
+          brand?: string | null
+          category_id?: string | null
+          color?: string | null
+          created_at?: string
+          description?: string | null
+          frame_material?: string | null
+          id?: string
+          image_url?: string | null
+          images?: string[] | null
+          is_featured?: boolean | null
+          is_new?: boolean | null
+          lens_type?: string | null
+          loan_eligible?: boolean | null
+          name: string
+          original_price?: number | null
+          price: number
+          shape?: string | null
+          size?: string | null
+          stock_quantity?: number | null
+          updated_at?: string
+        }
+        Update: {
+          brand?: string | null
+          category_id?: string | null
+          color?: string | null
+          created_at?: string
+          description?: string | null
+          frame_material?: string | null
+          id?: string
+          image_url?: string | null
+          images?: string[] | null
+          is_featured?: boolean | null
+          is_new?: boolean | null
+          lens_type?: string | null
+          loan_eligible?: boolean | null
+          name?: string
+          original_price?: number | null
+          price?: number
+          shape?: string | null
+          size?: string | null
+          stock_quantity?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "products_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          address: string | null
+          city: string | null
+          created_at: string
+          date_of_birth: string | null
+          full_name: string | null
+          id: string
+          phone: string | null
+          pincode: string | null
+          state: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          address?: string | null
+          city?: string | null
+          created_at?: string
+          date_of_birth?: string | null
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          pincode?: string | null
+          state?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          address?: string | null
+          city?: string | null
+          created_at?: string
+          date_of_birth?: string | null
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          pincode?: string | null
+          state?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      wishlists: {
+        Row: {
+          created_at: string
+          id: string
+          product_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          product_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          product_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wishlists_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
